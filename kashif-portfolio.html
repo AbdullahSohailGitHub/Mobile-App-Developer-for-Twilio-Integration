@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kashif Murtaza — Mobile App Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0B0B0F;
+    --surface:  #13131A;
+    --card:     #1A1A26;
+    --border:   rgba(255,255,255,0.07);
+    --border-strong: rgba(255,255,255,0.13);
+    --accent:   #6C63FF;
+    --accent-2: #9D77FF;
+    --accent-glow: rgba(108,99,255,0.25);
+    --text:     #FFFFFF;
+    --muted:    #8888A8;
+    --dim:      #555570;
+    --success:  #3ECFA4;
+    --tag-bg:   rgba(108,99,255,0.12);
+    --tag-text: #9D8FFF;
+    --mono:     'JetBrains Mono', monospace;
+    --sans:     'Inter', sans-serif;
+    --display:  'Space Grotesk', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+    background: rgba(11,11,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    padding: 7px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 2rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent-2);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.06em;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent-2);
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, #6C63FF 0%, #9D77FF 50%, #C084FC 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 0 0 0 var(--accent-glow);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 32px var(--accent-glow);
+  }
+  .btn-ghost {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 12px 24px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+
+  /* ── STATS ── */
+  .stats {
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+    padding-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 2rem;
+  }
+  .stat-value {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-value span { color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--dim); letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent-2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.15;
+  }
+  .section-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 500px;
+    margin-bottom: 3rem;
+  }
+  hr.section-line {
+    border: none;
+    border-top: 1px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--border);
+  }
+  .skill-item {
+    background: var(--surface);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .skill-icon { font-size: 1.3rem; }
+  .skill-name {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .skill-desc { font-size: 12px; color: var(--dim); }
+
+  /* ── STACK TAGS ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2rem; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 6px;
+    padding: 4px 10px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .projects-grid { grid-template-columns: 1fr; } }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .project-card:hover {
+    border-color: rgba(108,99,255,0.4);
+    transform: translateY(-2px);
+  }
+  .project-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(108,99,255,0.08) 0%, var(--card) 60%);
+    border-color: rgba(108,99,255,0.25);
+  }
+  @media (max-width: 600px) { .project-card.featured { grid-column: span 1; } }
+
+  .project-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(62,207,164,0.1);
+    color: var(--success);
+    border: 1px solid rgba(62,207,164,0.2);
+    width: fit-content;
+  }
+  .project-badge.relevant {
+    background: rgba(108,99,255,0.15);
+    color: var(--accent-2);
+    border-color: rgba(108,99,255,0.3);
+  }
+  .project-name {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .project-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tech-pill {
+    font-size: 11px;
+    background: rgba(255,255,255,0.05);
+    color: var(--dim);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+  .project-links { display: flex; gap: 10px; margin-top: 8px; }
+  .store-link {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-2);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 6px;
+    padding: 4px 10px;
+    transition: background 0.15s;
+  }
+  .store-link:hover { background: rgba(108,99,255,0.12); }
+  .store-link svg { width: 12px; height: 12px; fill: currentColor; }
+
+  /* ── PROPOSAL GENERATOR ── */
+  .proposal-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-top: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .proposal-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .proposal-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent-2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .proposal-title {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .proposal-sub { font-size: 13px; color: var(--muted); margin-bottom: 1.5rem; }
+  .proposal-input-row { display: flex; gap: 10px; margin-bottom: 1rem; }
+  .proposal-input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .proposal-input:focus { border-color: var(--accent); }
+  .proposal-input::placeholder { color: var(--dim); }
+  .proposal-btn {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .proposal-btn:hover { opacity: 0.85; }
+  .proposal-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .proposal-output {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    min-height: 80px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--muted);
+    white-space: pre-wrap;
+    display: none;
+  }
+  .proposal-output.visible { display: block; }
+  .output-text { color: var(--text); }
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    animation: blink 0.8s step-end infinite;
+    margin-left: 1px;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── COVER LETTER ── */
+  .cover-letter-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-top: 2rem;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--muted);
+  }
+  .cover-letter-box p { margin-bottom: 1rem; }
+  .cover-letter-box p:last-child { margin-bottom: 0; }
+  .cover-letter-box strong { color: var(--text); font-weight: 500; }
+  .cover-letter-box a { color: var(--accent-2); text-decoration: none; }
+  .cover-letter-box a:hover { text-decoration: underline; }
+  .cl-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cl-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    text-align: center;
+    padding: 6rem 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .contact-section h2 {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+  .contact-section p { color: var(--muted); margin-bottom: 2rem; }
+  .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ── MOBILE NAV ── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    nav { padding: 0 1rem; }
+    section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">KM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#proposal">Proposal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-eyebrow">Available for freelance · Rising Talent on Upwork</div>
+  <h1>Mobile apps that<br><em>actually ship.</em></h1>
+  <p class="hero-sub">I'm Kashif Murtaza — 8 years building production-grade iOS & Android apps with Flutter, React Native, and Swift. 20+ live apps. Clean code, real deadlines, zero handholding.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#projects">See my work</a>
+    <a class="btn-ghost" href="#proposal">Generate a proposal</a>
+  </div>
+  <div class="stats reveal">
+    <div>
+      <div class="stat-value">8<span>+</span></div>
+      <div class="stat-label">Years experience</div>
+    </div>
+    <div>
+      <div class="stat-value">20<span>+</span></div>
+      <div class="stat-label">Live apps shipped</div>
+    </div>
+    <div>
+      <div class="stat-value">100<span>%</span></div>
+      <div class="stat-label">Client satisfaction</div>
+    </div>
+    <div>
+      <div class="stat-value">2</div>
+      <div class="stat-label">Platforms (iOS + Android)</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-line" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow reveal">What I bring</div>
+  <h2 class="section-title reveal">Full-stack mobile expertise,<br>start to App Store.</h2>
+  <p class="section-sub reveal">Not just UI. I handle the whole stack — SDK integrations, backend APIs, push pipelines, and store submissions.</p>
+  <div class="skills-grid reveal">
+    <div class="skill-item">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Flutter & Dart</div>
+      <div class="skill-desc">Cross-platform with native feel</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">React Native</div>
+      <div class="skill-desc">JavaScript-first mobile apps</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🍎</div>
+      <div class="skill-name">Swift & iOS</div>
+      <div class="skill-desc">Native iOS, CallKit, VoIP push</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">Android Native</div>
+      <div class="skill-desc">Kotlin/Java, FCM, background tasks</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🔗</div>
+      <div class="skill-name">Twilio Voice SDK</div>
+      <div class="skill-desc">VoIP push, CallKit, APNs certs</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Node.js & NestJS</div>
+      <div class="skill-desc">REST APIs, webhooks, token auth</div>
+    </div>
+  </div>
+  <div class="tags reveal">
+    <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Swift</span>
+    <span class="tag">React Native</span><span class="tag">Twilio</span><span class="tag">CallKit</span>
+    <span class="tag">APNs VoIP</span><span class="tag">FCM</span><span class="tag">Node.js</span>
+    <span class="tag">NestJS</span><span class="tag">Firebase</span><span class="tag">REST APIs</span>
+    <span class="tag">JavaScript</span><span class="tag">App Store</span><span class="tag">Google Play</span>
+  </div>
+</section>
+
+<hr class="section-line" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow reveal">Live apps</div>
+  <h2 class="section-title reveal">20+ apps on the stores.<br>Here are five.</h2>
+  <p class="section-sub reveal">Every link is real and downloadable — judge the quality yourself, not just my word for it.</p>
+
+  <div class="projects-grid">
+
+    <!-- ReminderLink — featured for Twilio relevance -->
+    <div class="project-card featured reveal">
+      <div class="project-badge relevant">Most relevant to Twilio project</div>
+      <div class="project-name">ReminderLink</div>
+      <div class="project-desc">Built a real-time push notification pipeline with APNs and FCM that reliably wakes the device and surfaces alerts even in a killed app state — the same background delivery challenge at the core of Twilio VoIP call ringing.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Flutter</span>
+        <span class="tech-pill">APNs</span>
+        <span class="tech-pill">FCM</span>
+        <span class="tech-pill">Node.js</span>
+        <span class="tech-pill">iOS + Android</span>
+      </div>
+      <div class="project-links">
+        <a class="store-link" href="https://apps.apple.com/us/app/reminderlink/id6479702306" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          App Store
+        </a>
+        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.link.reminder" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M3.18 23.76a1.05 1.05 0 0 1-.64-.21 1.06 1.06 0 0 1-.4-.83V1.28A1.06 1.06 0 0 1 3.54.45L14.12 12 3.54 23.55a1.06 1.06 0 0 1-.36.21zM16.46 14.3l-2.71-2.3 2.71-2.3 3.16 1.82a1.07 1.07 0 0 1 0 1.87zM4.45 23l8.8-7.48-2.67-2.26zm0-22l6.13 9.74L7.91 8.48z"/></svg>
+          Google Play
+        </a>
+      </div>
+    </div>
+
+    <!-- Challe Activity -->
+    <div class="project-card reveal">
+      <div class="project-badge">Live</div>
+      <div class="project-name">Challe Activity</div>
+      <div class="project-desc">Full-stack Flutter app with NestJS backend. Real-time event triggers and device-side push handling — tight SDK-to-server coordination.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Flutter</span>
+        <span class="tech-pill">NestJS</span>
+        <span class="tech-pill">Real-time push</span>
+      </div>
+      <div class="project-links">
+        <a class="store-link" href="https://apps.apple.com/us/app/challe-activity/id6504609067" target="_blank">App Store</a>
+        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.cas.challe" target="_blank">Google Play</a>
+      </div>
+    </div>
+
+    <!-- Sand Caddie -->
+    <div class="project-card reveal">
+      <div class="project-badge">Live</div>
+      <div class="project-name">Sand Caddie</div>
+      <div class="project-desc">Beach rental marketplace with live session management and real-time status sync across background/foreground transitions.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Flutter</span>
+        <span class="tech-pill">Firebase</span>
+        <span class="tech-pill">Real-time sync</span>
+      </div>
+      <div class="project-links">
+        <a class="store-link" href="https://apps.apple.com/pk/app/sand-caddie-beach-rental/id6502660470" target="_blank">App Store</a>
+        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.sandcaddie" target="_blank">Google Play</a>
+      </div>
+    </div>
+
+    <!-- Distrosub -->
+    <div class="project-card reveal">
+      <div class="project-badge">Live</div>
+      <div class="project-name">Distrosub</div>
+      <div class="project-desc">Cross-platform subscription distribution app, live on both stores with clean architecture and scalable state management.</div>
+      <div class="project-tech">
+        <span class="tech-pill">React Native</span>
+        <span class="tech-pill">iOS + Android</span>
+      </div>
+      <div class="project-links">
+        <a class="store-link" href="https://apps.apple.com/pk/app/distrosub/id6751633808" target="_blank">App Store</a>
+        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.distrosub.www.twa" target="_blank">Google Play</a>
+      </div>
+    </div>
+
+    <!-- Comet -->
+    <div class="project-card reveal">
+      <div class="project-badge">Live</div>
+      <div class="project-name">Comet</div>
+      <div class="project-desc">Activity discovery app with location-aware suggestions and a polished native iOS experience. "What to do right now."</div>
+      <div class="project-tech">
+        <span class="tech-pill">Swift</span>
+        <span class="tech-pill">iOS</span>
+        <span class="tech-pill">CoreLocation</span>
+      </div>
+      <div class="project-links">
+        <a class="store-link" href="https://apps.apple.com/pk/app/comet-what-to-do-right-now/id6505089727" target="_blank">App Store</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-line" />
+
+<!-- PROPOSAL GENERATOR -->
+<section id="proposal">
+  <div class="section-eyebrow reveal">Live demo</div>
+  <h2 class="section-title reveal">Generate a tailored<br>opening for any job.</h2>
+  <p class="section-sub reveal">Paste a job title or a brief description. Get a custom proposal opener that speaks to the client's actual problem.</p>
+
+  <div class="proposal-section reveal">
+    <div class="proposal-label">AI Proposal Generator</div>
+    <div class="proposal-title">What's the job?</div>
+    <div class="proposal-sub">Describe the role in a sentence and I'll draft an opening that shows you read the brief.</div>
+    <div class="proposal-input-row">
+      <input class="proposal-input" id="jobInput" type="text" placeholder="e.g. React Native dev for Stripe payment integration" />
+      <button class="proposal-btn" id="genBtn" onclick="generateProposal()">Generate ↗</button>
+    </div>
+    <div class="proposal-output" id="proposalOutput">
+      <span class="output-text" id="outputText"></span><span class="typing-cursor" id="cursor" style="display:none"></span>
+    </div>
+    <button class="copy-btn" id="copyBtn" style="display:none" onclick="copyProposal()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copy to clipboard
+    </button>
+  </div>
+
+  <!-- Static cover letter for Twilio job -->
+  <div style="margin-top: 3rem;">
+    <div class="section-eyebrow">Ready-to-send</div>
+    <h3 style="font-family: var(--display); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 0.5rem;">Cover letter: Twilio Integration Developer</h3>
+    <p style="font-size: 13px; color: var(--muted); margin-bottom: 1rem;">Crafted for the $25/hr Mobile App Developer for Twilio Integration role on Upwork.</p>
+    <div class="cover-letter-box">
+      <div class="cl-label">Cover letter</div>
+      <p>Getting Twilio push calls to ring reliably on iOS is one of those integrations that looks simple on paper but has real edge cases — especially around Apple's VoIP push entitlements, CallKit setup, and keeping the socket alive in the background. This is exactly the problem I've solved before.</p>
+      <p>With 8+ years in mobile and 20+ live apps on both the App Store and Google Play, I've delivered production-grade real-time integrations across Flutter, React Native, Swift, and Node.js. One recent app, <a href="https://apps.apple.com/us/app/reminderlink/id6479702306" target="_blank">ReminderLink</a>, required a tight push notification pipeline — that same architecture applies directly to what you're building here.</p>
+      <p>I'm looking for a long-term collaboration, not a one-off. Here's how I'd support this week to week: audit your existing Twilio Voice SDK setup → configure Apple VoIP certificates and CallKit correctly → test inbound call ringing across foreground, background, and killed app states → iterate with your feedback until it's rock solid.</p>
+      <p><strong>Quick question before we start:</strong> are calls currently reaching Twilio but failing to ring the device, or is the issue happening earlier — at the push delivery layer before Twilio even fires?</p>
+      <p>Reply with your answer and I'll come to our first call with a clear fix already in mind — no ramp-up time needed.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-line" />
+
+<!-- CONTACT -->
+<div class="contact-section">
+  <div class="section-eyebrow" style="text-align:center; display:block; margin-bottom:0.75rem;">Let's build something</div>
+  <h2>Ready when you are.</h2>
+  <p>Part-time or full-time, short sprint or long-term — I'm flexible. Let's get your app working.</p>
+  <div class="contact-links">
+    <a class="btn-primary" href="https://www.upwork.com/freelancers/~0190fffd7807e3ad76" target="_blank">Hire on Upwork</a>
+    <a class="btn-ghost" href="mailto:kashif@example.com">Send an email</a>
+  </div>
+</div>
+
+<footer>
+  Built by Kashif Murtaza · Mobile App Developer · Flutter · React Native · Swift
+</footer>
+
+<script>
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Proposal generator ──
+  let generated = '';
+
+  async function generateProposal() {
+    const job = document.getElementById('jobInput').value.trim();
+    if (!job) return;
+
+    const btn = document.getElementById('genBtn');
+    const output = document.getElementById('proposalOutput');
+    const text = document.getElementById('outputText');
+    const cursor = document.getElementById('cursor');
+    const copyBtn = document.getElementById('copyBtn');
+
+    btn.disabled = true;
+    btn.textContent = 'Writing…';
+    output.classList.add('visible');
+    text.textContent = '';
+    cursor.style.display = 'inline-block';
+    copyBtn.style.display = 'none';
+    generated = '';
+
+    const prompt = `You are Kashif Murtaza, a mobile app developer with 8+ years of experience and 20+ live apps on App Store and Google Play. You specialise in Flutter, React Native, Swift, Node.js, NestJS, Twilio Voice SDK, and APNs VoIP push.
+
+Write a confident, high-converting Upwork proposal opening paragraph (3–5 sentences) for this job: "${job}"
+
+Rules:
+- DO NOT start with "I" or your name
+- Reference a specific technical challenge from the job
+- Mention 1 relevant project or skill that directly applies
+- End with one sharp discovery question that shows deep understanding
+- Tone: confident, specific, zero fluff
+- No buzzwords like "passionate" or "dedicated"
+- Maximum 120 words
+
+Output only the paragraph text. No labels, no preamble.`;
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          stream: true,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n');
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            const data = line.slice(6).trim();
+            if (data === '[DONE]') continue;
+            try {
+              const json = JSON.parse(data);
+              if (json.type === 'content_block_delta' && json.delta?.text) {
+                generated += json.delta.text;
+                text.textContent = generated;
+              }
+            } catch {}
+          }
+        }
+      }
+    } catch (err) {
+      text.textContent = 'Could not generate — please try again.';
+    }
+
+    cursor.style.display = 'none';
+    btn.disabled = false;
+    btn.textContent = 'Generate ↗';
+    if (generated) copyBtn.style.display = 'inline-flex';
+  }
+
+  function copyProposal() {
+    navigator.clipboard.writeText(generated).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => { btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy to clipboard'; }, 2000);
+    });
+  }
+
+  document.getElementById('jobInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') generateProposal();
+  });
+</script>
+</body>
+</html>
